@@ -6,7 +6,7 @@ import java.net.Socket;
 
 public class Server {
     public static void main(String[] args) {
-        int port = 8090;
+        int port = 8089;
         System.out.println("Север запущен на порту " + port);
         System.out.println("Сервер запущен");
         try (ServerSocket serverSocket = new ServerSocket(port)) {
@@ -18,18 +18,19 @@ public class Server {
                     System.out.println("Новое подключение ");
                     System.out.println("IP клиента " + clientIP);
                     System.out.println("Порт клиента " + clientPort);
+
                     BufferedReader in = new BufferedReader(
-                            new InputStreamReader(clientSocket.getInputStream())
-                    );
-                    PrintWriter out = new PrintWriter(
-                            clientSocket.getOutputStream(), true
-                    );
+                            new InputStreamReader(clientSocket.getInputStream()));
+
+                    PrintWriter out = new PrintWriter(clientSocket.getOutputStream(), true);
                     out.println("Приветствую тебя");
 
                     String message = in.readLine();
                     System.out.println("Получено сообщение " + message);
-                    String response = String.format("Привет %s Твой порт: %d", message, clientPort);
+
+                    String response = String.format(" Привет  Твой порт: %d", clientPort);
                     out.println(response);
+
                     System.out.println("Отправлен ответ");
                     System.out.println("--------");
                 } catch (Exception e) {
