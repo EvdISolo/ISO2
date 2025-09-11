@@ -8,15 +8,15 @@ public class Сlient {
         String serverIp = "localhost";
         int serverPort = 8089;
 
-        try (Socket socket = new Socket(serverIp, serverPort)) {
-            System.out.println("Установленно подключение");
+        try (Socket socket = new Socket(serverIp, serverPort);
+
 
             BufferedReader in = new BufferedReader(
                     new InputStreamReader(socket.getInputStream()));
 
             PrintWriter out =
-                    new PrintWriter(socket.getOutputStream(), true);
-
+                    new PrintWriter(socket.getOutputStream(), true)){
+            System.out.println("Установленно подключение");
             String greeting=in.readLine();
             System.out.println(" Сервер  "+greeting);
 

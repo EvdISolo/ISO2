@@ -13,26 +13,28 @@ public class Server {
             while (true) {
                 try (Socket clientSocket = serverSocket.accept()) {
                     String clientIP = clientSocket.getInetAddress().getHostAddress();
-
                     int clientPort = clientSocket.getPort();
+
                     System.out.println("Новое подключение ");
                     System.out.println("IP клиента " + clientIP);
                     System.out.println("Порт клиента " + clientPort);
 
-                    BufferedReader in = new BufferedReader(
+                    try (BufferedReader in = new BufferedReader(
                             new InputStreamReader(clientSocket.getInputStream()));
 
-                    PrintWriter out = new PrintWriter(clientSocket.getOutputStream(), true);
-                    out.println("Приветствую тебя");
+                    PrintWriter out = new PrintWriter(clientSocket.getOutputStream(), true)){
 
-                    String message = in.readLine();
-                    System.out.println("Получено сообщение " + message);
+                        out.println("Приветствую тебя");
 
-                    String response = String.format(" Привет  Твой порт: %d", clientPort);
+                        String message = in.readLine();
+                    System.out.println("Получено сообщение "+message);
+
+                        String response = String.format(" Привет  Твой порт: %d", clientPort);
                     out.println(response);
 
                     System.out.println("Отправлен ответ");
                     System.out.println("--------");
+                    }
                 } catch (Exception e) {
                     System.out.println("Ошибка при работе с клиентом" + e.getMessage());
                 }
